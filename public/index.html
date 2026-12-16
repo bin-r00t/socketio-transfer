@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Transfer - 局域网互传</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>局域网互传 <span id="me"></span></header>
+  <div id="msgs"></div>
+  <div id="bar">
+    <input type="file" id="file" hidden>
+    <button id="pick">＋</button>
+    <input id="text" placeholder="发消息…" autocomplete="off">
+    <button id="send">发送</button>
+  </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
