@@ -1,9 +1,9 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-html, body { height: 100%; }
+html, body { height: 100%; overflow: hidden; }
 body { font: 15px/1.5 -apple-system, "PingFang SC", sans-serif; background: #ededed; }
 
-#app { display: flex; flex-direction: column; height: 100%; max-width: 720px; margin: 0 auto; }
+#app { display: flex; flex-direction: column; height: 100%; max-width: 720px; margin: 0 auto; overflow: hidden; }
 
 header {
   background: #1aad19; color: #fff; padding: 12px; text-align: center;
@@ -11,7 +11,7 @@ header {
 }
 header span { font-weight: normal; font-size: 12px; opacity: .8; }
 
-#msgs { flex: 1; overflow-y: auto; padding: 10px; }
+#msgs { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 10px; }
 .msg { display: flex; margin-bottom: 12px; position: relative; }
 .msg.me { justify-content: flex-end; }
 .msg > div { max-width: 75%; min-width: 0; position: relative; } /* 关键：允许气泡在移动端收缩换行 */
