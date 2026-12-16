@@ -148,7 +148,7 @@ $('file').onchange = async () => {
     setProgress(prog, (offset + CHUNK) / file.size);
   }
   socket.emit('file:done', { id });
-  prog.parentElement.replaceChildren(makeFileNode(file.name, file.type, URL.createObjectURL(file)));
+  fillBubble(prog.parentElement, makeFileNode(file.name, file.type, URL.createObjectURL(file)));
 };
 
 const incoming = new Map(); // id -> { meta, chunks: [], el }
@@ -171,8 +171,14 @@ socket.on('file:done', ({ id }) => {
   const blob = new Blob(item.chunks, { type: item.meta.type });
   const url = URL.createObjectURL(blob);
   const node = makeFileNode(item.meta.name, item.meta.type, url);
-  item.el.parentElement.replaceChildren(node); // 替换整个气泡内容，清掉文件名和进度条
+  fillBubble(item.el.parentElement, node); // 替换整个气泡内容，清掉文件名和进度条
 });
+
+// 填入气泡；图片消息去掉气泡底色，像微信一样图片直接悬浮
+function fillBubble(bubble, node) {
+  bubble.replaceChildren(node);
+  if (node.tagName === 'IMG') bubble.classList.add('raw');
+}
 
 // ---------- 界面小组件 ----------
 function showProgress(name, mine) {
